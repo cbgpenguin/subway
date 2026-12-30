@@ -8,6 +8,7 @@ extends Node
 @export var color: Color = Color()
 @export var station_sprite: Texture2D
 @export var express_station_sprite: Texture2D
+@export var terminal_station_sprite: Texture2D
 #@export var through_run: Array[ThroughRun] = []
 
 var stations: Array[Station]
@@ -26,7 +27,10 @@ const EXPRESS_TRAIN_SCENE = preload("res://express_train.tscn")
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	train_timer.wait_time = headway / Globals.timeScale
+	train_timer.start(headway / Globals.time_scale)
+	print(headway / Globals.time_scale)
+	express_train_timer.start(express_headway / Globals.time_scale)
+
 
 func _process(_delta: float) -> void:
 	path.curve.clear_points()
@@ -42,9 +46,14 @@ func _process(_delta: float) -> void:
 		var station := child as Station
 		assert(station != null, "Either I messed up or you (still me) put somthing that isn't a station in the stations folder" + " | Child: " + child.name)
 		stations.append(station)
+		station.set_icon(station_sprite)
 		path.curve.add_point(station.position)
 		if station.is_express:
 			express_stations.append(station)
+			station.set_icon(express_station_sprite)
+	
+	(stationsFolder.get_child(0) as Station).set_icon(terminal_station_sprite)
+	(stationsFolder.get_child(get_child_count()-1) as Station).set_icon(terminal_station_sprite)
 	if express_headway > 0:
 		assert(express_stations.size() >= 2, "express timer isn't 0 but there arn't enough express stations for two terminals")
 		
@@ -54,10 +63,19 @@ func _process(_delta: float) -> void:
 
 
 func _on_train_timer_timeout() -> void:
-	path.add_child(TRAIN_SCENE.instantiate())
-	train_timer.start()
+	var forward_train = TRAIN_SCENE.instantiate() as Train
+	var backward_train = TRAIN_SCENE.instantiate() as Train
+	backward_train.isForward = false
+	path.add_child(forward_train)
+	path.add_child(backward_train)
+	train_timer.start(headway / Globals.time_scale)
+
 
 
 func _on_express_train_timer_timeout() -> void:
-	path.add_child(EXPRESS_TRAIN_SCENE.instantiate())
-	express_train_timer.start()
+	var forward_train = EXPRESS_TRAIN_SCENE.instantiate()
+	var backward_train = EXPRESS_TRAIN_SCENE.instantiate() as Train
+	backward_train.isForward = false
+	path.add_child(forward_train)
+	path.add_child(backward_train)
+	express_train_timer.start(express_headway / Globals.time_scale)

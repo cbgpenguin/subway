@@ -11,6 +11,8 @@ script = ExtResource("1_084u5")
 autostart = true
 
 [node name="ExpressTrainTimer" type="Timer" parent="." unique_id=704134695]
+wait_time = 10.0
+autostart = true
 
 [node name="Path2D" type="Path2D" parent="." unique_id=1750636717]
 curve = SubResource("Curve2D_084u5")

@@ -3,6 +3,8 @@
 [ext_resource type="PackedScene" uid="uid://b32myly6m6wqd" path="res://line.tscn" id="1_ig7tw"]
 [ext_resource type="PackedScene" uid="uid://dggquwn06o08e" path="res://station.tscn" id="2_0xm2m"]
 [ext_resource type="Texture2D" uid="uid://dyputpns8v68w" path="res://A-Bullet.png" id="2_h2yge"]
+[ext_resource type="Texture2D" uid="uid://buobc63ku07mn" path="res://A-Express.png" id="3_1bvp3"]
+[ext_resource type="Texture2D" uid="uid://camvwmdnvf0ix" path="res://A-Terminal.png" id="4_lquwl"]
 
 [node name="Main" type="Node2D" unique_id=690227101]
 texture_filter = 1
@@ -12,23 +14,30 @@ offset_right = 9600.0
 offset_bottom = 5400.0
 color = Color(1, 1, 0.8235294, 1)
 
-[node name="Line 1" parent="." unique_id=1527350130 instance=ExtResource("1_ig7tw")]
+[node name="Line A" parent="." unique_id=1527350130 instance=ExtResource("1_ig7tw")]
+headway = 80
+express_headway = 120
 color = Color(1, 0, 0, 1)
 station_sprite = ExtResource("2_h2yge")
+express_station_sprite = ExtResource("3_1bvp3")
+terminal_station_sprite = ExtResource("4_lquwl")
 
-[node name="Stations" type="Node" parent="Line 1" unique_id=263553614]
+[node name="Stations" type="Node" parent="Line A" unique_id=263553614]
 
-[node name="New Doleberry" parent="Line 1/Stations" unique_id=987357579 instance=ExtResource("2_0xm2m")]
+[node name="New Doleberry" parent="Line A/Stations" unique_id=987357579 instance=ExtResource("2_0xm2m")]
 position = Vector2(50, 800)
+is_express = true
 
-[node name="Exchange Place" parent="Line 1/Stations" unique_id=1458593537 instance=ExtResource("2_0xm2m")]
+[node name="Exchange Place" parent="Line A/Stations" unique_id=1458593537 instance=ExtResource("2_0xm2m")]
 position = Vector2(1600, 800)
+is_express = true
 
-[node name="30 st" parent="Line 1/Stations" unique_id=867965968 instance=ExtResource("2_0xm2m")]
+[node name="32 st" parent="Line A/Stations" unique_id=867965968 instance=ExtResource("2_0xm2m")]
 position = Vector2(2200, 800)
 
-[node name="City Hall" parent="Line 1/Stations" unique_id=2113370028 instance=ExtResource("2_0xm2m")]
+[node name="City Hall" parent="Line A/Stations" unique_id=2113370028 instance=ExtResource("2_0xm2m")]
 position = Vector2(1600, 300)
+is_express = true
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=594762145]
 anchor_mode = 0
