@@ -1,8 +1,11 @@
 [gd_scene format=3 uid="uid://tjlumwhuhdjf"]
 
 [ext_resource type="Script" uid="uid://cxa1cjkffvwhj" path="res://train.gd" id="1_bju55"]
+[ext_resource type="Texture2D" uid="uid://bmmtvpym6i71e" path="res://Regular-Train-sheet.png" id="2_lomod"]
 
 [node name="Train" type="PathFollow2D" unique_id=1872607689]
 script = ExtResource("1_bju55")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2079573044]
+rotation = 1.5707964
+texture = ExtResource("2_lomod")

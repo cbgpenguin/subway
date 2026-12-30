@@ -2,29 +2,31 @@
 
 [ext_resource type="PackedScene" uid="uid://b32myly6m6wqd" path="res://line.tscn" id="1_ig7tw"]
 [ext_resource type="PackedScene" uid="uid://dggquwn06o08e" path="res://station.tscn" id="2_0xm2m"]
-
-[sub_resource type="Curve2D" id="Curve2D_0xm2m"]
-_data = {
-"points": PackedVector2Array(0, 0, 0, 0, 88, 184, 0, 0, 0, 0, 88, 128, 0, 0, 0, 0, 128, 88, 0, 0, 0, 0, 208, 136)
-}
-point_count = 4
+[ext_resource type="Texture2D" uid="uid://dyputpns8v68w" path="res://A-Bullet.png" id="2_h2yge"]
 
 [node name="Main" type="Node2D" unique_id=690227101]
+texture_filter = 1
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1176506833]
-offset_right = 1152.0
-offset_bottom = 648.0
+offset_right = 9600.0
+offset_bottom = 5400.0
 color = Color(1, 1, 0.8235294, 1)
 
 [node name="Line 1" parent="." unique_id=1527350130 instance=ExtResource("1_ig7tw")]
-headway = 100
-color = Color(0, 0, 0, 1)
+color = Color(1, 0, 0, 1)
+station_sprite = ExtResource("2_h2yge")
 
 [node name="Stations" type="Node" parent="Line 1" unique_id=263553614]
 
-[node name="City Hall" parent="Line 1/Stations" unique_id=987357579 instance=ExtResource("2_0xm2m")]
+[node name="New Doleberry" parent="Line 1/Stations" unique_id=987357579 instance=ExtResource("2_0xm2m")]
+position = Vector2(50, 800)
 
-[node name="New Doleberry" parent="Line 1/Stations" unique_id=111539262 instance=ExtResource("2_0xm2m")]
+[node name="Exchange Place" parent="Line 1/Stations" unique_id=1458593537 instance=ExtResource("2_0xm2m")]
+position = Vector2(1600, 800)
 
-[node name="Path2D" type="Path2D" parent="Line 1" unique_id=32293863]
-curve = SubResource("Curve2D_0xm2m")
+[node name="City Hall" parent="Line 1/Stations" unique_id=2113370028 instance=ExtResource("2_0xm2m")]
+position = Vector2(1600, 300)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=594762145]
+anchor_mode = 0
+zoom = Vector2(0.12, 0.12)

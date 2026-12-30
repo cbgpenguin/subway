@@ -1,11 +1,20 @@
 [gd_scene format=3 uid="uid://dggquwn06o08e"]
 
 [ext_resource type="Script" uid="uid://b03k0wtceyulb" path="res://station.gd" id="1_lu35c"]
+[ext_resource type="Texture2D" uid="uid://dyputpns8v68w" path="res://A-Bullet.png" id="2_xmj61"]
 
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_0xm2m"]
-
-[node name="station" type="Node" unique_id=987357579]
+[node name="station" type="Node2D" unique_id=987357579]
 script = ExtResource("1_lu35c")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=936671960]
-texture = SubResource("PlaceholderTexture2D_0xm2m")
+texture = ExtResource("2_xmj61")
+
+[node name="Label" type="Label" parent="." unique_id=1616733923]
+offset_left = 67.0
+offset_top = -18.0
+offset_right = 367.0
+offset_bottom = 182.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 50
+text = "Placeholder"
+autowrap_mode = 2
