@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://dggquwn06o08e"]
+
+[ext_resource type="Script" uid="uid://b03k0wtceyulb" path="res://station.gd" id="1_lu35c"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_0xm2m"]
+
+[node name="station" type="Node" unique_id=987357579]
+script = ExtResource("1_lu35c")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=936671960]
+texture = SubResource("PlaceholderTexture2D_0xm2m")

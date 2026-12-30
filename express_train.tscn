@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://kqs14lpnet17"]
+
+[ext_resource type="Script" uid="uid://cxa1cjkffvwhj" path="res://train.gd" id="1_wdhbk"]
+
+[node name="ExpressTrain" type="PathFollow2D" unique_id=1226686950]
+script = ExtResource("1_wdhbk")
+metadata/_custom_type_script = "uid://cxa1cjkffvwhj"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1040711954]

@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://b32myly6m6wqd"]
+
+[ext_resource type="Script" uid="uid://mt5q0cxfu2vn" path="res://line.gd" id="1_084u5"]
+
+[node name="Line" type="Node" unique_id=1527350130]
+script = ExtResource("1_084u5")
+headway = null
+color = null
+
+[node name="TrainTimer" type="Timer" parent="." unique_id=285500142]
+autostart = true
+
+[node name="ExpressTrainTimer" type="Timer" parent="." unique_id=704134695]
+
+[connection signal="timeout" from="TrainTimer" to="." method="_on_train_timer_timeout"]
+[connection signal="timeout" from="ExpressTrainTimer" to="." method="_on_express_train_timer_timeout"]
