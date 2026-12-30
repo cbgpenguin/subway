@@ -36,7 +36,7 @@ is_express = true
 position = Vector2(2200, 800)
 
 [node name="City Hall" parent="Line A/Stations" unique_id=2113370028 instance=ExtResource("2_0xm2m")]
-position = Vector2(1600, 300)
+position = Vector2(1600, 282)
 is_express = true
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=594762145]

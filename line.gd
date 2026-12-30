@@ -33,6 +33,8 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
+	if get_tree().edited_scene_root == $".":
+		return
 	path.curve.clear_points()
 	line_2d.clear_points()
 	
