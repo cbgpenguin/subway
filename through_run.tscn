@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://oqqyuxaqdtfh"]
+
+[ext_resource type="Script" uid="uid://d3i1ho1y2fyil" path="res://ThroughRun.gd" id="1_18pja"]
+
+[node name="ThroughRun" type="Node2D" unique_id=1028484083]
+script = ExtResource("1_18pja")
+metadata/_custom_type_script = "uid://d3i1ho1y2fyil"
+
+[node name="Label" type="Label" parent="." unique_id=470063001]
+offset_right = 600.0
+offset_bottom = 200.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 100
+text = "I'll deal with this later"

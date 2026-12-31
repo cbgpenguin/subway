@@ -3,6 +3,10 @@
 [ext_resource type="Script" uid="uid://mt5q0cxfu2vn" path="res://line.gd" id="1_084u5"]
 
 [sub_resource type="Curve2D" id="Curve2D_084u5"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 5200, 2800, 0, 0, 0, 0, 4800, 3400)
+}
+point_count = 2
 
 [node name="Line" type="Node" unique_id=1527350130]
 script = ExtResource("1_084u5")

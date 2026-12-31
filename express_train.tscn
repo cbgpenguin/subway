@@ -4,9 +4,12 @@
 [ext_resource type="Texture2D" uid="uid://dwod0tf5ylwe2" path="res://Express-Train.png" id="2_y7bbc"]
 
 [node name="ExpressTrain" type="PathFollow2D" unique_id=1226686950]
+z_index = 100
 script = ExtResource("1_wdhbk")
 metadata/_custom_type_script = "uid://cxa1cjkffvwhj"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1040711954]
 rotation = 1.5707964
 texture = ExtResource("2_y7bbc")
+
+[node name="Timer" type="Timer" parent="." unique_id=1517871090]

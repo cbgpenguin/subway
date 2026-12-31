@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://ntiih02sf7hr"]
 
+[ext_resource type="PackedScene" uid="uid://oqqyuxaqdtfh" path="res://through_run.tscn" id="1_7mycd"]
 [ext_resource type="PackedScene" uid="uid://b32myly6m6wqd" path="res://line.tscn" id="1_ig7tw"]
 [ext_resource type="PackedScene" uid="uid://dggquwn06o08e" path="res://station.tscn" id="2_0xm2m"]
 [ext_resource type="Texture2D" uid="uid://dyputpns8v68w" path="res://A-Bullet.png" id="2_h2yge"]
@@ -9,6 +10,15 @@
 [node name="Main" type="Node2D" unique_id=690227101]
 texture_filter = 1
 
+[node name="Camera2D" type="Camera2D" parent="." unique_id=594762145]
+anchor_mode = 0
+zoom = Vector2(0.12, 0.12)
+
+[node name="ThroughRun <A> -> (1)" parent="." unique_id=1028484083 node_paths=PackedStringArray("service1", "service2") instance=ExtResource("1_7mycd")]
+position = Vector2(600, 500)
+service1 = NodePath("../Line A")
+service2 = NodePath("../Line 1")
+
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1176506833]
 offset_right = 9600.0
 offset_bottom = 5400.0
@@ -16,7 +26,7 @@ color = Color(1, 1, 0.8235294, 1)
 
 [node name="Line A" parent="." unique_id=1527350130 instance=ExtResource("1_ig7tw")]
 headway = 80
-express_headway = 120
+express_headway = 140
 color = Color(1, 0, 0, 1)
 station_sprite = ExtResource("2_h2yge")
 express_station_sprite = ExtResource("3_1bvp3")
@@ -25,20 +35,34 @@ terminal_station_sprite = ExtResource("4_lquwl")
 [node name="Stations" type="Node" parent="Line A" unique_id=263553614]
 
 [node name="New Doleberry" parent="Line A/Stations" unique_id=987357579 instance=ExtResource("2_0xm2m")]
-position = Vector2(50, 800)
+position = Vector2(1600, 1900)
 is_express = true
+show_lable = true
 
 [node name="Exchange Place" parent="Line A/Stations" unique_id=1458593537 instance=ExtResource("2_0xm2m")]
 position = Vector2(1600, 800)
 is_express = true
+show_lable = true
 
 [node name="32 st" parent="Line A/Stations" unique_id=867965968 instance=ExtResource("2_0xm2m")]
 position = Vector2(2200, 800)
+show_lable = true
 
 [node name="City Hall" parent="Line A/Stations" unique_id=2113370028 instance=ExtResource("2_0xm2m")]
-position = Vector2(1600, 282)
+position = Vector2(2200, 246)
 is_express = true
+show_lable = true
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=594762145]
-anchor_mode = 0
-zoom = Vector2(0.12, 0.12)
+[node name="Line 1" parent="." unique_id=460291700 node_paths=PackedStringArray("through_run") instance=ExtResource("1_ig7tw")]
+headway = 100000
+color = Color(0.38039467, 0, 0, 1)
+through_run = [NodePath("../ThroughRun <A> -> (1)")]
+
+[node name="Stations" type="Node" parent="Line 1" unique_id=221060898]
+
+[node name="New Doleberry2" parent="Line 1/Stations" unique_id=620737814 instance=ExtResource("2_0xm2m")]
+position = Vector2(1600, 2000)
+
+[node name="Suberbs" parent="Line 1/Stations" unique_id=911992123 instance=ExtResource("2_0xm2m")]
+position = Vector2(1600, 3000)
+show_lable = true

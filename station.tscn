@@ -5,6 +5,7 @@
 
 [node name="station" type="Node2D" unique_id=987357579]
 script = ExtResource("1_lu35c")
+show_lable = false
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=936671960]
 texture = ExtResource("2_xmj61")

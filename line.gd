@@ -9,7 +9,7 @@ extends Node
 @export var station_sprite: Texture2D
 @export var express_station_sprite: Texture2D
 @export var terminal_station_sprite: Texture2D
-#@export var through_run: Array[ThroughRun] = []
+@export var through_run: Array[ThroughRun] = []
 
 var stations: Array[Station]
 var express_stations: Array[Station]
@@ -27,9 +27,14 @@ const EXPRESS_TRAIN_SCENE = preload("res://express_train.tscn")
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	train_timer.start(headway / Globals.time_scale)
-	print(headway / Globals.time_scale)
-	express_train_timer.start(express_headway / Globals.time_scale)
+	if headway > 0:
+		train_timer.start(headway / Globals.time_scale)
+	else: 
+		train_timer.queue_free()
+	if express_headway > 0:
+		express_train_timer.start(express_headway / Globals.time_scale)
+	else: 
+		express_train_timer.queue_free()
 
 
 func _process(_delta: float) -> void:
@@ -55,7 +60,7 @@ func _process(_delta: float) -> void:
 			station.set_icon(express_station_sprite)
 	
 	(stationsFolder.get_child(0) as Station).set_icon(terminal_station_sprite)
-	(stationsFolder.get_child(get_child_count()-1) as Station).set_icon(terminal_station_sprite)
+	(stationsFolder.get_child(-1) as Station).set_icon(terminal_station_sprite)
 	if express_headway > 0:
 		assert(express_stations.size() >= 2, "express timer isn't 0 but there arn't enough express stations for two terminals")
 		
@@ -70,7 +75,6 @@ func _on_train_timer_timeout() -> void:
 	backward_train.isForward = false
 	path.add_child(forward_train)
 	path.add_child(backward_train)
-	train_timer.start(headway / Globals.time_scale)
 
 
 
@@ -80,4 +84,3 @@ func _on_express_train_timer_timeout() -> void:
 	backward_train.isForward = false
 	path.add_child(forward_train)
 	path.add_child(backward_train)
-	express_train_timer.start(express_headway / Globals.time_scale)
