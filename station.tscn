@@ -11,9 +11,10 @@ show_lable = false
 texture = ExtResource("2_xmj61")
 
 [node name="Label" type="Label" parent="." unique_id=1616733923]
+custom_minimum_size = Vector2(200, 0)
 offset_left = 67.0
 offset_top = -18.0
-offset_right = 367.0
+offset_right = 384.0
 offset_bottom = 182.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 50
